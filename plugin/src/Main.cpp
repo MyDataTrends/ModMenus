@@ -604,7 +604,7 @@ namespace
 
 SKSEPluginLoad(const SKSE::LoadInterface* skse)
 {
-	SKSE::Init(skse);
+	SKSE::Init(skse, { .log = false });  // ModMenus.log is set up here instead
 	if (auto dir = SKSE::log::log_directory()) {
 		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*dir / "ModMenus.log").string(), true);
 		auto logger = std::make_shared<spdlog::logger>("ModMenus", std::move(sink));
@@ -612,7 +612,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse)
 		logger->flush_on(spdlog::level::info);
 		spdlog::set_default_logger(std::move(logger));
 	}
-	LOG_INFO("Mod Menus 1.0.0 loading");
+	LOG_INFO("Mod Menus 1.0.1 loading");
 	ApplyTween();  // before Tween Menu Overhaul reads its entries
 	SKSE::GetPapyrusInterface()->Register(RegisterFunctions);
 	SKSE::GetMessagingInterface()->RegisterListener([](SKSE::MessagingInterface::Message* msg) {

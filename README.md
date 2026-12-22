@@ -80,21 +80,28 @@ in the entry format), which the mod never ships, so updates keep it.
 
 ## Requirements
 - [SKSE64](https://skse.silverlock.org/)
-- [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444)
+- [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444) (the file for your game
+  version; Skyrim 1.7.104 needs v13 or newer)
 - [UIExtensions](https://www.nexusmods.com/skyrimspecialedition/mods/17561) (the list menu)
 - Recommended: [Tween Menu Overhaul](https://www.nexusmods.com/skyrimspecialedition/mods/143275) (the MOD MENUS entry),
   [Pad Pointer](https://www.nexusmods.com/skyrimspecialedition/mods/196704) (controller as a mouse in menus that need one),
   [MCM Helper](https://www.nexusmods.com/skyrimspecialedition/mods/53000) and
   [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) (the settings page)
 
-Built with CommonLibSSE-NG for Skyrim SE and AE. Tested on Skyrim 1.6.1170 (Steam).
+Built with CommonLibSSE-NG for Skyrim SE and AE, 1.5.97 to 1.7.104. Version 1.0.0 was tested in game on 1.6.1170 (Steam)
+and does not load on 1.7.x; use 1.0.1 or newer there.
 
 ## Building
 `plugin/`: Visual Studio 2022 with vcpkg, `cmake --preset relwithdebinfo` and
-`cmake --build build/relwithdebinfo --config RelWithDebInfo`. `Scripts/Source/`: Papyrus (imports UIExtensions'
+`cmake --build build/relwithdebinfo --config RelWithDebInfo`. `plugin/ports/` pins the CommonLibSSE-NG version that
+supports 1.7.x. `Scripts/Source/`: Papyrus (imports UIExtensions'
 sources; `ModMenus_MCM` extends MCM Helper's `MCM_ConfigBase`). `ModMenus.esp` (the main quest and the MCM quest) is
 built by the author's own tooling and included in the release; `data/` holds the entry files, the MCM page and its
 defaults, and the Tween Menu Overhaul entry.
 
 ## License
 MIT, see [LICENSE](LICENSE). Use it, change it, include it in your lists and mods.
+
+`ModMenus.dll` (1.0.1 and newer) also contains [CommonLibSSE-NG](https://github.com/alandtse/CommonLibVR), which is
+GPL-3.0-or-later with a modding exception, so the compiled DLL is distributed under those terms. Its source is this
+repository plus the versions pinned in `plugin/ports/` and `plugin/vcpkg.json`.

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 project(
     ModMenus
-    VERSION 1.0.0
+    VERSION 1.0.1
     LANGUAGES CXX
 )
 
@@ -25,5 +25,5 @@ add_commonlibsse_plugin(${PROJECT_NAME}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src)
-target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog_header_only nlohmann_json::nlohmann_json)
+target_link_libraries(${PROJECT_NAME} PRIVATE spdlog::spdlog nlohmann_json::nlohmann_json)
 target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
